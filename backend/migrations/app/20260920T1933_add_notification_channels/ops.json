@@ -1,0 +1,83 @@
+[
+  {
+    "id": "table.notificationChannel",
+    "label": "Create table \"notificationChannel\"",
+    "summary": "Creates table \"notificationChannel\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "notificationChannel"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"notificationChannel\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"notificationChannel\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"notificationChannel\"",
+        "sql": "CREATE TABLE \"public\".\"notificationChannel\" (\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"destination\" text NOT NULL,\n  \"enabled\" bool DEFAULT true NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"type\" text NOT NULL,\n  \"updatedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"userId\" int4 NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"notificationChannel_type_check_932c062e\" CHECK (\"type\" IN ('EMAIL', 'DISCORD', 'TELEGRAM', 'WEBHOOK'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"notificationChannel\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"notificationChannel\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.notificationChannel.notificationChannel_userId_type_destination_key",
+    "label": "Add unique constraint on \"notificationChannel\" (userId, type, destination)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "notificationChannel_userId_type_destination_key",
+        "table": "notificationChannel"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"notificationChannel_userId_type_destination_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "notificationChannel_userId_type_destination_key",
+          "public",
+          "\"public\".\"notificationChannel\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"notificationChannel_userId_type_destination_key\"",
+        "sql": "ALTER TABLE \"public\".\"notificationChannel\" ADD CONSTRAINT \"notificationChannel_userId_type_destination_key\" UNIQUE (\"userId\", \"type\", \"destination\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"notificationChannel_userId_type_destination_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "notificationChannel_userId_type_destination_key",
+          "public",
+          "\"public\".\"notificationChannel\""
+        ]
+      }
+    ]
+  }
+]

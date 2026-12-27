@@ -1,0 +1,178 @@
+// use prisma-next
+
+model User {
+  id           Int           @id @default(autoincrement())
+  email        String        @unique
+  password     String
+  products     Product[]
+  priceAlerts  PriceAlert[]
+  notificationChannels NotificationChannel[]
+  savingsLogs          SavingsLog[]
+  createdAt    TimestamptzString @default(now())
+
+  @@map("users")
+}
+
+model Product {
+  id            Int               @id @default(autoincrement())
+  url           String            @unique
+  site          String            @default("amazon") // e.g., "amazon", "flipkart", "swiggy"
+  currency      String            @default("INR")    // e.g., "INR", "USD"
+  status        String            @default("pending")
+  active        Boolean           @default(true)
+  checkInterval Int               @default(360) @map("check_interval")
+  nextCheckAt   TimestamptzString? @map("next_check_at")
+  lastCheckedAt TimestamptzString? @map("last_checked_at")
+  imageUrl     String?
+  lastPrice    Float?
+  shareSlug    String?  @unique
+  isPublic     Boolean  @default(false)
+  title         String?
+
+  snapshots     PriceSnapshot[]
+  priceAlerts   PriceAlert[]
+  savingsLogs     SavingsLog[]
+  scrapeAttempts  ScrapeAttempt[]
+  trendingCache TrendingCache?
+  stats ProductStats?
+  matchesAsSource ProductMatch[] @relation("ProductMatches")
+  matchesAsTarget ProductMatch[] @relation("MatchedProducts")
+
+  @@map("products")
+}
+
+model PriceAlert {
+  userId            Int       @map("user_id")
+  productId         Int       @map("product_id")
+  targetPrice       Float     @map("target_price")
+  lastNotifiedPrice Float?    @map("last_notified_price")
+  isPublic          Boolean   @default(false) @map("is_public")
+  slug              String?   @unique
+  
+  user              User      @relation(fields: [userId], references: [id])
+  product           Product   @relation(fields: [productId], references: [id])
+
+  @@id([userId, productId]) // One alert configuration per user and product
+  @@map("price_alerts")
+}
+
+model PriceSnapshot {
+  id        Int               @id @default(autoincrement())
+  productId Int               @map("product_id")
+  price     Float
+  scrapedAt TimestamptzString @default(now()) @map("scraped_at")
+  
+  product   Product           @relation(fields: [productId], references: [id])
+  @@index([productId, scrapedAt])
+
+  @@map("price_snapshots")
+
+  isSuspect        Boolean @default(false)
+  suspectReason    String?
+  recheckAttempted Boolean @default(false)
+}
+
+model ProductStats {
+  id              Int               @id @default(autoincrement())
+  productId       Int               @unique @map("product_id")
+  avg30d          Float?            @map("avg_30d")
+  stdDev30d       Float?            @map("std_dev_30d")
+  lowestEver      Float?            @map("lowest_ever")
+  highestEver     Float?            @map("highest_ever")
+  volatilityScore Float?            @map("volatility_score")
+  label           String?           // e.g., "STRONG_BUY", "WAIT", "HOLD"
+  computedAt      TimestamptzString @default(now()) @map("computed_at")
+
+  product         Product           @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("product_stats")
+
+  suspectReadingsCount  Int     @default(0)
+  explanationHeadline   String?
+  explanationReason     String?
+  explanationConfidence String?
+  explanationHash       String?
+}
+
+enum ChannelType {
+  EMAIL
+  DISCORD
+  TELEGRAM
+  WEBHOOK
+}
+
+model NotificationChannel {
+  id          Int         @id @default(autoincrement())
+  userId      Int         // Adjust this type based on your User model's ID (Int/String)
+  type        ChannelType
+  destination String      // The email address, webhook URL, or chat ID
+  enabled     Boolean     @default(true)
+  createdAt   TimestamptzString @default(now())
+  updatedAt   TimestamptzString @default(now())
+
+   user     User        @relation(fields: [userId], references: [id],onDelete: Cascade)
+  
+  @@unique([userId, type, destination]) // Prevents duplicate identical channels for a user
+}
+
+model SavingsLog {
+  id                Int      @id @default(autoincrement())
+  userId            Int
+  productId         Int
+  priceWhenTracked  Float
+  priceAtAlert      Float
+  savingsAmount     Float
+  createdAt         DateTime @default(now())
+
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product           Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+enum ScrapeOutcome {
+  SUCCESS
+  CAPTCHA
+  E002
+  UNAVAILABLE
+  SELECTOR_ERROR
+  TIMEOUT
+  OTHER
+}
+
+model ScrapeAttempt {
+  id         Int           @id @default(autoincrement())
+  productId  Int
+  site       String
+  outcome    ScrapeOutcome
+  durationMs Int
+  attempt    Int
+  createdAt  DateTime      @default(now())
+
+  product    Product       @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([createdAt])
+  @@index([site, createdAt])
+  @@map("scrape_attempts")
+}
+model TrendingCache {
+  id            Int      @id @default(autoincrement())
+  productId     Int      @unique
+  dropPercent7d Float
+  computedAt    DateTime @default(now())
+
+  // Assuming your product model is named "Product"
+  product       Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model ProductMatch {
+  id                Int      @id @default(autoincrement())
+  productId         Int
+  matchedProductId  Int
+  confidenceScore   Float
+  createdAt         DateTime @default(now())
+
+  product           Product  @relation("ProductMatches", fields: [productId], references: [id], onDelete: Cascade)
+  matchedProduct    Product  @relation("MatchedProducts", fields: [matchedProductId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, matchedProductId])
+  @@index([productId])
+  @@index([matchedProductId])
+}

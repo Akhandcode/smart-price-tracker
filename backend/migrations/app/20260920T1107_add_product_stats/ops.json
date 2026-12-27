@@ -1,0 +1,617 @@
+[
+  {
+    "id": "dropColumn.products.target_price",
+    "label": "Drop column \"target_price\" from \"products\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "target_price",
+        "table": "products"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"target_price\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "products",
+          "target_price"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"target_price\"",
+        "sql": "ALTER TABLE \"public\".\"products\" DROP COLUMN \"target_price\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"target_price\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "products",
+          "target_price"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dropConstraint.products.products_user_id_fkey",
+    "label": "Drop constraint \"products_user_id_fkey\" on \"products\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "products_user_id_fkey",
+        "table": "products"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"products_user_id_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "products_user_id_fkey",
+          "public",
+          "\"public\".\"products\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop constraint \"products_user_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"products\" DROP CONSTRAINT \"products_user_id_fkey\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"products_user_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "products_user_id_fkey",
+          "public",
+          "\"public\".\"products\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dropIndex.products.products_user_id_idx_6c952402",
+    "label": "Drop index \"products_user_id_idx_6c952402\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "products_user_id_idx_6c952402",
+        "table": "products"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"products_user_id_idx_6c952402\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"products_user_id_idx_6c952402\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop index \"products_user_id_idx_6c952402\"",
+        "sql": "DROP INDEX \"public\".\"products_user_id_idx_6c952402\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"products_user_id_idx_6c952402\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"products_user_id_idx_6c952402\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.products.user_id",
+    "label": "Drop column \"user_id\" from \"products\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "user_id",
+        "table": "products"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"user_id\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "products",
+          "user_id"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"user_id\"",
+        "sql": "ALTER TABLE \"public\".\"products\" DROP COLUMN \"user_id\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"user_id\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "products",
+          "user_id"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.price_alerts",
+    "label": "Create table \"price_alerts\"",
+    "summary": "Creates table \"price_alerts\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "price_alerts"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"price_alerts\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"price_alerts\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"price_alerts\"",
+        "sql": "CREATE TABLE \"public\".\"price_alerts\" (\n  \"last_notified_price\" float8,\n  \"product_id\" int4 NOT NULL,\n  \"target_price\" float8 NOT NULL,\n  \"user_id\" int4 NOT NULL,\n  PRIMARY KEY (\"user_id\", \"product_id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"price_alerts\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"price_alerts\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.product_stats",
+    "label": "Create table \"product_stats\"",
+    "summary": "Creates table \"product_stats\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "product_stats"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"product_stats\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"product_stats\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"product_stats\"",
+        "sql": "CREATE TABLE \"public\".\"product_stats\" (\n  \"avg_30d\" float8,\n  \"computed_at\" timestamptz DEFAULT (now()) NOT NULL,\n  \"highest_ever\" float8,\n  \"id\" SERIAL NOT NULL,\n  \"label\" text,\n  \"lowest_ever\" float8,\n  \"product_id\" int4 NOT NULL,\n  \"std_dev_30d\" float8,\n  \"volatility_score\" float8,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"product_stats\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"product_stats\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.products.currency",
+    "label": "Add column \"currency\" to \"products\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "currency",
+        "table": "products"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"currency\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "products",
+          "currency"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"currency\"",
+        "sql": "ALTER TABLE \"public\".\"products\" ADD COLUMN \"currency\" text DEFAULT 'INR' NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"currency\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "products",
+          "currency"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.products.site",
+    "label": "Add column \"site\" to \"products\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "site",
+        "table": "products"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"site\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "products",
+          "site"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"site\"",
+        "sql": "ALTER TABLE \"public\".\"products\" ADD COLUMN \"site\" text DEFAULT 'amazon' NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"site\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "products",
+          "site"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.product_stats.product_stats_product_id_key",
+    "label": "Add unique constraint on \"product_stats\" (product_id)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "product_stats_product_id_key",
+        "table": "product_stats"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"product_stats_product_id_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "product_stats_product_id_key",
+          "public",
+          "\"public\".\"product_stats\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"product_stats_product_id_key\"",
+        "sql": "ALTER TABLE \"public\".\"product_stats\" ADD CONSTRAINT \"product_stats_product_id_key\" UNIQUE (\"product_id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"product_stats_product_id_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "product_stats_product_id_key",
+          "public",
+          "\"public\".\"product_stats\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.products.products_url_key",
+    "label": "Add unique constraint on \"products\" (url)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "products_url_key",
+        "table": "products"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"products_url_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "products_url_key",
+          "public",
+          "\"public\".\"products\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"products_url_key\"",
+        "sql": "ALTER TABLE \"public\".\"products\" ADD CONSTRAINT \"products_url_key\" UNIQUE (\"url\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"products_url_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "products_url_key",
+          "public",
+          "\"public\".\"products\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.price_alerts.price_alerts_product_id_idx_22a2b7d2",
+    "label": "Create index \"price_alerts_product_id_idx_22a2b7d2\" on \"price_alerts\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "price_alerts_product_id_idx_22a2b7d2",
+        "table": "price_alerts"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"price_alerts_product_id_idx_22a2b7d2\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"price_alerts_product_id_idx_22a2b7d2\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"price_alerts_product_id_idx_22a2b7d2\"",
+        "sql": "CREATE INDEX \"price_alerts_product_id_idx_22a2b7d2\" ON \"public\".\"price_alerts\" (\"product_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"price_alerts_product_id_idx_22a2b7d2\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"price_alerts_product_id_idx_22a2b7d2\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.price_alerts.price_alerts_user_id_idx_6c952402",
+    "label": "Create index \"price_alerts_user_id_idx_6c952402\" on \"price_alerts\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "price_alerts_user_id_idx_6c952402",
+        "table": "price_alerts"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"price_alerts_user_id_idx_6c952402\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"price_alerts_user_id_idx_6c952402\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"price_alerts_user_id_idx_6c952402\"",
+        "sql": "CREATE INDEX \"price_alerts_user_id_idx_6c952402\" ON \"public\".\"price_alerts\" (\"user_id\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"price_alerts_user_id_idx_6c952402\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"price_alerts_user_id_idx_6c952402\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.price_alerts.price_alerts_user_id_fkey",
+    "label": "Add foreign key \"price_alerts_user_id_fkey\" on \"price_alerts\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "price_alerts_user_id_fkey",
+        "table": "price_alerts"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"price_alerts_user_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "price_alerts_user_id_fkey",
+          "public",
+          "\"public\".\"price_alerts\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"price_alerts_user_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"price_alerts\"\nADD CONSTRAINT \"price_alerts_user_id_fkey\"\nFOREIGN KEY (\"user_id\")\nREFERENCES \"public\".\"users\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"price_alerts_user_id_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "price_alerts_user_id_fkey",
+          "public",
+          "\"public\".\"price_alerts\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.price_alerts.price_alerts_product_id_fkey",
+    "label": "Add foreign key \"price_alerts_product_id_fkey\" on \"price_alerts\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "price_alerts_product_id_fkey",
+        "table": "price_alerts"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"price_alerts_product_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "price_alerts_product_id_fkey",
+          "public",
+          "\"public\".\"price_alerts\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"price_alerts_product_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"price_alerts\"\nADD CONSTRAINT \"price_alerts_product_id_fkey\"\nFOREIGN KEY (\"product_id\")\nREFERENCES \"public\".\"products\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"price_alerts_product_id_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "price_alerts_product_id_fkey",
+          "public",
+          "\"public\".\"price_alerts\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.product_stats.product_stats_product_id_fkey",
+    "label": "Add foreign key \"product_stats_product_id_fkey\" on \"product_stats\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "product_stats_product_id_fkey",
+        "table": "product_stats"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"product_stats_product_id_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "product_stats_product_id_fkey",
+          "public",
+          "\"public\".\"product_stats\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"product_stats_product_id_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"product_stats\"\nADD CONSTRAINT \"product_stats_product_id_fkey\"\nFOREIGN KEY (\"product_id\")\nREFERENCES \"public\".\"products\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"product_stats_product_id_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "product_stats_product_id_fkey",
+          "public",
+          "\"public\".\"product_stats\""
+        ]
+      }
+    ]
+  }
+]

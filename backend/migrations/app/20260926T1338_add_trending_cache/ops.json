@@ -1,0 +1,125 @@
+[
+  {
+    "id": "table.trendingCache",
+    "label": "Create table \"trendingCache\"",
+    "summary": "Creates table \"trendingCache\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "trendingCache"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"trendingCache\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"trendingCache\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"trendingCache\"",
+        "sql": "CREATE TABLE \"public\".\"trendingCache\" (\n  \"computedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"dropPercent7d\" float8 NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"productId\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"trendingCache\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"trendingCache\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.trendingCache.trendingCache_productId_key",
+    "label": "Add unique constraint on \"trendingCache\" (productId)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "trendingCache_productId_key",
+        "table": "trendingCache"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"trendingCache_productId_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "trendingCache_productId_key",
+          "public",
+          "\"public\".\"trendingCache\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"trendingCache_productId_key\"",
+        "sql": "ALTER TABLE \"public\".\"trendingCache\" ADD CONSTRAINT \"trendingCache_productId_key\" UNIQUE (\"productId\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"trendingCache_productId_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "trendingCache_productId_key",
+          "public",
+          "\"public\".\"trendingCache\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.trendingCache.trendingCache_productId_fkey",
+    "label": "Add foreign key \"trendingCache_productId_fkey\" on \"trendingCache\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "trendingCache_productId_fkey",
+        "table": "trendingCache"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"trendingCache_productId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "trendingCache_productId_fkey",
+          "public",
+          "\"public\".\"trendingCache\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"trendingCache_productId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"trendingCache\"\nADD CONSTRAINT \"trendingCache_productId_fkey\"\nFOREIGN KEY (\"productId\")\nREFERENCES \"public\".\"products\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"trendingCache_productId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "trendingCache_productId_fkey",
+          "public",
+          "\"public\".\"trendingCache\""
+        ]
+      }
+    ]
+  }
+]

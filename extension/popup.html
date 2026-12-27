@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PriceTracker</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      width: 260px;
+      margin: 0;
+      padding: 14px;
+      color: #111827;
+      background: #ffffff;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .header img {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+    }
+    #status {
+      font-size: 13px;
+      line-height: 1.4;
+      color: #374151;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="icon.png" alt="PriceTracker" />
+    <span>PriceTracker</span>
+  </div>
+  <p id="status">Checking current page...</p>
+  <script src="popup.js"></script>
+</body>
+</html>

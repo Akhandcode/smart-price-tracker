@@ -1,0 +1,338 @@
+[
+  {
+    "id": "column.public.price_snapshots.isSuspect",
+    "label": "Add column \"isSuspect\" to \"price_snapshots\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "isSuspect",
+        "table": "price_snapshots"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"isSuspect\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "price_snapshots",
+          "isSuspect"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"isSuspect\"",
+        "sql": "ALTER TABLE \"public\".\"price_snapshots\" ADD COLUMN \"isSuspect\" bool DEFAULT false NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"isSuspect\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "price_snapshots",
+          "isSuspect"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.price_snapshots.recheckAttempted",
+    "label": "Add column \"recheckAttempted\" to \"price_snapshots\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "recheckAttempted",
+        "table": "price_snapshots"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"recheckAttempted\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "price_snapshots",
+          "recheckAttempted"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"recheckAttempted\"",
+        "sql": "ALTER TABLE \"public\".\"price_snapshots\" ADD COLUMN \"recheckAttempted\" bool DEFAULT false NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"recheckAttempted\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "price_snapshots",
+          "recheckAttempted"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.price_snapshots.suspectReason",
+    "label": "Add column \"suspectReason\" to \"price_snapshots\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "suspectReason",
+        "table": "price_snapshots"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"suspectReason\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "price_snapshots",
+          "suspectReason"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"suspectReason\"",
+        "sql": "ALTER TABLE \"public\".\"price_snapshots\" ADD COLUMN \"suspectReason\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"suspectReason\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "price_snapshots",
+          "suspectReason"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.product_stats.explanationConfidence",
+    "label": "Add column \"explanationConfidence\" to \"product_stats\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "explanationConfidence",
+        "table": "product_stats"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"explanationConfidence\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "product_stats",
+          "explanationConfidence"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"explanationConfidence\"",
+        "sql": "ALTER TABLE \"public\".\"product_stats\" ADD COLUMN \"explanationConfidence\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"explanationConfidence\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "product_stats",
+          "explanationConfidence"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.product_stats.explanationHash",
+    "label": "Add column \"explanationHash\" to \"product_stats\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "explanationHash",
+        "table": "product_stats"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"explanationHash\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "product_stats",
+          "explanationHash"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"explanationHash\"",
+        "sql": "ALTER TABLE \"public\".\"product_stats\" ADD COLUMN \"explanationHash\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"explanationHash\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "product_stats",
+          "explanationHash"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.product_stats.explanationHeadline",
+    "label": "Add column \"explanationHeadline\" to \"product_stats\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "explanationHeadline",
+        "table": "product_stats"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"explanationHeadline\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "product_stats",
+          "explanationHeadline"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"explanationHeadline\"",
+        "sql": "ALTER TABLE \"public\".\"product_stats\" ADD COLUMN \"explanationHeadline\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"explanationHeadline\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "product_stats",
+          "explanationHeadline"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.product_stats.explanationReason",
+    "label": "Add column \"explanationReason\" to \"product_stats\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "explanationReason",
+        "table": "product_stats"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"explanationReason\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "product_stats",
+          "explanationReason"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"explanationReason\"",
+        "sql": "ALTER TABLE \"public\".\"product_stats\" ADD COLUMN \"explanationReason\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"explanationReason\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "product_stats",
+          "explanationReason"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.product_stats.suspectReadingsCount",
+    "label": "Add column \"suspectReadingsCount\" to \"product_stats\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "suspectReadingsCount",
+        "table": "product_stats"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"suspectReadingsCount\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "product_stats",
+          "suspectReadingsCount"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"suspectReadingsCount\"",
+        "sql": "ALTER TABLE \"public\".\"product_stats\" ADD COLUMN \"suspectReadingsCount\" int4 DEFAULT 0 NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"suspectReadingsCount\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "product_stats",
+          "suspectReadingsCount"
+        ]
+      }
+    ]
+  }
+]

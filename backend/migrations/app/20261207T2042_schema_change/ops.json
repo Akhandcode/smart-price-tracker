@@ -1,0 +1,245 @@
+[
+  {
+    "id": "index.notificationChannel.notificationChannel_userId_idx_a489d58a",
+    "label": "Create index \"notificationChannel_userId_idx_a489d58a\" on \"notificationChannel\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "notificationChannel_userId_idx_a489d58a",
+        "table": "notificationChannel"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"notificationChannel_userId_idx_a489d58a\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"notificationChannel_userId_idx_a489d58a\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"notificationChannel_userId_idx_a489d58a\"",
+        "sql": "CREATE INDEX \"notificationChannel_userId_idx_a489d58a\" ON \"public\".\"notificationChannel\" (\"userId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"notificationChannel_userId_idx_a489d58a\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"notificationChannel_userId_idx_a489d58a\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.savingsLog.savingsLog_productId_idx_5858600a",
+    "label": "Create index \"savingsLog_productId_idx_5858600a\" on \"savingsLog\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "savingsLog_productId_idx_5858600a",
+        "table": "savingsLog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"savingsLog_productId_idx_5858600a\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"savingsLog_productId_idx_5858600a\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"savingsLog_productId_idx_5858600a\"",
+        "sql": "CREATE INDEX \"savingsLog_productId_idx_5858600a\" ON \"public\".\"savingsLog\" (\"productId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"savingsLog_productId_idx_5858600a\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"savingsLog_productId_idx_5858600a\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.savingsLog.savingsLog_userId_idx_a489d58a",
+    "label": "Create index \"savingsLog_userId_idx_a489d58a\" on \"savingsLog\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "savingsLog_userId_idx_a489d58a",
+        "table": "savingsLog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"savingsLog_userId_idx_a489d58a\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"savingsLog_userId_idx_a489d58a\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"savingsLog_userId_idx_a489d58a\"",
+        "sql": "CREATE INDEX \"savingsLog_userId_idx_a489d58a\" ON \"public\".\"savingsLog\" (\"userId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"savingsLog_userId_idx_a489d58a\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"savingsLog_userId_idx_a489d58a\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.notificationChannel.notificationChannel_userId_fkey",
+    "label": "Add foreign key \"notificationChannel_userId_fkey\" on \"notificationChannel\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "notificationChannel_userId_fkey",
+        "table": "notificationChannel"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"notificationChannel_userId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "notificationChannel_userId_fkey",
+          "public",
+          "\"public\".\"notificationChannel\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"notificationChannel_userId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"notificationChannel\"\nADD CONSTRAINT \"notificationChannel_userId_fkey\"\nFOREIGN KEY (\"userId\")\nREFERENCES \"public\".\"users\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"notificationChannel_userId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "notificationChannel_userId_fkey",
+          "public",
+          "\"public\".\"notificationChannel\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.savingsLog.savingsLog_productId_fkey",
+    "label": "Add foreign key \"savingsLog_productId_fkey\" on \"savingsLog\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "savingsLog_productId_fkey",
+        "table": "savingsLog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"savingsLog_productId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "savingsLog_productId_fkey",
+          "public",
+          "\"public\".\"savingsLog\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"savingsLog_productId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"savingsLog\"\nADD CONSTRAINT \"savingsLog_productId_fkey\"\nFOREIGN KEY (\"productId\")\nREFERENCES \"public\".\"products\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"savingsLog_productId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "savingsLog_productId_fkey",
+          "public",
+          "\"public\".\"savingsLog\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.savingsLog.savingsLog_userId_fkey",
+    "label": "Add foreign key \"savingsLog_userId_fkey\" on \"savingsLog\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "savingsLog_userId_fkey",
+        "table": "savingsLog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"savingsLog_userId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "savingsLog_userId_fkey",
+          "public",
+          "\"public\".\"savingsLog\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"savingsLog_userId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"savingsLog\"\nADD CONSTRAINT \"savingsLog_userId_fkey\"\nFOREIGN KEY (\"userId\")\nREFERENCES \"public\".\"users\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"savingsLog_userId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "savingsLog_userId_fkey",
+          "public",
+          "\"public\".\"savingsLog\""
+        ]
+      }
+    ]
+  }
+]

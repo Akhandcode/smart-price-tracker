@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-700: #4338ca;
+  --color-brand-50: #eef2ff;
+  --color-positive-600: #15803d;
+  --color-positive-50: #f0fdf4;
+  --color-caution-600: #b45309;
+  --color-caution-50: #fffbeb;
+  --color-surface: #fafaf9;
+  --color-card: #ffffff;
+  --color-border: #e4e4e7;
+  --color-ink: #18181b;
+  --color-muted: #71717a;
+  --color-footer: #1e1b4b;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}

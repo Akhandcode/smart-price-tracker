@@ -1,0 +1,23 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+debug/
+*.log
+
+# Python / ML virtual env & cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Editor / preview caches
+.offline-markdown-preview/
+
+# AI IDE & context directories
+.agents/
+.claude/
+.cursor/
+.devin/

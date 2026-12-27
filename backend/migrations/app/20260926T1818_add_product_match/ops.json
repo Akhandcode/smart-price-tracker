@@ -1,0 +1,287 @@
+[
+  {
+    "id": "table.productMatch",
+    "label": "Create table \"productMatch\"",
+    "summary": "Creates table \"productMatch\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "productMatch"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"productMatch\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"productMatch\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"productMatch\"",
+        "sql": "CREATE TABLE \"public\".\"productMatch\" (\n  \"confidenceScore\" float8 NOT NULL,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"matchedProductId\" int4 NOT NULL,\n  \"productId\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"productMatch\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"productMatch\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.products.title",
+    "label": "Add column \"title\" to \"products\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "title",
+        "table": "products"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"title\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "products",
+          "title"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"title\"",
+        "sql": "ALTER TABLE \"public\".\"products\" ADD COLUMN \"title\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"title\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "products",
+          "title"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.productMatch.productMatch_productId_matchedProductId_key",
+    "label": "Add unique constraint on \"productMatch\" (productId, matchedProductId)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "productMatch_productId_matchedProductId_key",
+        "table": "productMatch"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"productMatch_productId_matchedProductId_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "productMatch_productId_matchedProductId_key",
+          "public",
+          "\"public\".\"productMatch\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"productMatch_productId_matchedProductId_key\"",
+        "sql": "ALTER TABLE \"public\".\"productMatch\" ADD CONSTRAINT \"productMatch_productId_matchedProductId_key\" UNIQUE (\"productId\", \"matchedProductId\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"productMatch_productId_matchedProductId_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "productMatch_productId_matchedProductId_key",
+          "public",
+          "\"public\".\"productMatch\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.productMatch.productMatch_matchedProductId_idx_cabdb0c9",
+    "label": "Create index \"productMatch_matchedProductId_idx_cabdb0c9\" on \"productMatch\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "productMatch_matchedProductId_idx_cabdb0c9",
+        "table": "productMatch"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"productMatch_matchedProductId_idx_cabdb0c9\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"productMatch_matchedProductId_idx_cabdb0c9\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"productMatch_matchedProductId_idx_cabdb0c9\"",
+        "sql": "CREATE INDEX \"productMatch_matchedProductId_idx_cabdb0c9\" ON \"public\".\"productMatch\" (\"matchedProductId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"productMatch_matchedProductId_idx_cabdb0c9\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"productMatch_matchedProductId_idx_cabdb0c9\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.productMatch.productMatch_productId_idx_5858600a",
+    "label": "Create index \"productMatch_productId_idx_5858600a\" on \"productMatch\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "productMatch_productId_idx_5858600a",
+        "table": "productMatch"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"productMatch_productId_idx_5858600a\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"productMatch_productId_idx_5858600a\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"productMatch_productId_idx_5858600a\"",
+        "sql": "CREATE INDEX \"productMatch_productId_idx_5858600a\" ON \"public\".\"productMatch\" (\"productId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"productMatch_productId_idx_5858600a\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"productMatch_productId_idx_5858600a\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.productMatch.productMatch_productId_fkey",
+    "label": "Add foreign key \"productMatch_productId_fkey\" on \"productMatch\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "productMatch_productId_fkey",
+        "table": "productMatch"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"productMatch_productId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "productMatch_productId_fkey",
+          "public",
+          "\"public\".\"productMatch\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"productMatch_productId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"productMatch\"\nADD CONSTRAINT \"productMatch_productId_fkey\"\nFOREIGN KEY (\"productId\")\nREFERENCES \"public\".\"products\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"productMatch_productId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "productMatch_productId_fkey",
+          "public",
+          "\"public\".\"productMatch\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.productMatch.productMatch_matchedProductId_fkey",
+    "label": "Add foreign key \"productMatch_matchedProductId_fkey\" on \"productMatch\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "productMatch_matchedProductId_fkey",
+        "table": "productMatch"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"productMatch_matchedProductId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "productMatch_matchedProductId_fkey",
+          "public",
+          "\"public\".\"productMatch\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"productMatch_matchedProductId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"productMatch\"\nADD CONSTRAINT \"productMatch_matchedProductId_fkey\"\nFOREIGN KEY (\"matchedProductId\")\nREFERENCES \"public\".\"products\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"productMatch_matchedProductId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "productMatch_matchedProductId_fkey",
+          "public",
+          "\"public\".\"productMatch\""
+        ]
+      }
+    ]
+  }
+]

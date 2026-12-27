@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+debug/
+
+# AI IDE & context directories
+.agents/
+.claude/
+.cursor/
+.devin/

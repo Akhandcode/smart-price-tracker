@@ -1,0 +1,377 @@
+[
+  {
+    "id": "column.public.price_alerts.is_public",
+    "label": "Add column \"is_public\" to \"price_alerts\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "is_public",
+        "table": "price_alerts"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"is_public\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "price_alerts",
+          "is_public"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"is_public\"",
+        "sql": "ALTER TABLE \"public\".\"price_alerts\" ADD COLUMN \"is_public\" bool DEFAULT false NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"is_public\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "price_alerts",
+          "is_public"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.price_alerts.slug",
+    "label": "Add column \"slug\" to \"price_alerts\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "slug",
+        "table": "price_alerts"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"slug\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "price_alerts",
+          "slug"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"slug\"",
+        "sql": "ALTER TABLE \"public\".\"price_alerts\" ADD COLUMN \"slug\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"slug\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "price_alerts",
+          "slug"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.products.imageUrl",
+    "label": "Add column \"imageUrl\" to \"products\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "imageUrl",
+        "table": "products"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"imageUrl\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "products",
+          "imageUrl"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"imageUrl\"",
+        "sql": "ALTER TABLE \"public\".\"products\" ADD COLUMN \"imageUrl\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"imageUrl\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "products",
+          "imageUrl"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.products.isPublic",
+    "label": "Add column \"isPublic\" to \"products\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "isPublic",
+        "table": "products"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"isPublic\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "products",
+          "isPublic"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"isPublic\"",
+        "sql": "ALTER TABLE \"public\".\"products\" ADD COLUMN \"isPublic\" bool DEFAULT false NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"isPublic\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "products",
+          "isPublic"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.products.lastPrice",
+    "label": "Add column \"lastPrice\" to \"products\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "lastPrice",
+        "table": "products"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"lastPrice\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "products",
+          "lastPrice"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"lastPrice\"",
+        "sql": "ALTER TABLE \"public\".\"products\" ADD COLUMN \"lastPrice\" float8"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"lastPrice\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "products",
+          "lastPrice"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.products.shareSlug",
+    "label": "Add column \"shareSlug\" to \"products\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "shareSlug",
+        "table": "products"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"shareSlug\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "products",
+          "shareSlug"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"shareSlug\"",
+        "sql": "ALTER TABLE \"public\".\"products\" ADD COLUMN \"shareSlug\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"shareSlug\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "products",
+          "shareSlug"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.price_alerts.price_alerts_slug_key",
+    "label": "Add unique constraint on \"price_alerts\" (slug)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "price_alerts_slug_key",
+        "table": "price_alerts"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"price_alerts_slug_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "price_alerts_slug_key",
+          "public",
+          "\"public\".\"price_alerts\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"price_alerts_slug_key\"",
+        "sql": "ALTER TABLE \"public\".\"price_alerts\" ADD CONSTRAINT \"price_alerts_slug_key\" UNIQUE (\"slug\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"price_alerts_slug_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "price_alerts_slug_key",
+          "public",
+          "\"public\".\"price_alerts\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.products.products_shareSlug_key",
+    "label": "Add unique constraint on \"products\" (shareSlug)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "products_shareSlug_key",
+        "table": "products"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"products_shareSlug_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "products_shareSlug_key",
+          "public",
+          "\"public\".\"products\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"products_shareSlug_key\"",
+        "sql": "ALTER TABLE \"public\".\"products\" ADD CONSTRAINT \"products_shareSlug_key\" UNIQUE (\"shareSlug\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"products_shareSlug_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "products_shareSlug_key",
+          "public",
+          "\"public\".\"products\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.price_snapshots.price_snapshots_product_id_scraped_at_idx_6b856f14",
+    "label": "Create index \"price_snapshots_product_id_scraped_at_idx_6b856f14\" on \"price_snapshots\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "price_snapshots_product_id_scraped_at_idx_6b856f14",
+        "table": "price_snapshots"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"price_snapshots_product_id_scraped_at_idx_6b856f14\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"price_snapshots_product_id_scraped_at_idx_6b856f14\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"price_snapshots_product_id_scraped_at_idx_6b856f14\"",
+        "sql": "CREATE INDEX \"price_snapshots_product_id_scraped_at_idx_6b856f14\" ON \"public\".\"price_snapshots\" (\"product_id\", \"scraped_at\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"price_snapshots_product_id_scraped_at_idx_6b856f14\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"price_snapshots_product_id_scraped_at_idx_6b856f14\""
+        ]
+      }
+    ]
+  }
+]
