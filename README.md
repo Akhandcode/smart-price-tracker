@@ -548,8 +548,6 @@ npx jest --coverage
 
 The following screenshots show the public landing-page hero at desktop and mobile widths:
 
-![PriceTracker landing page hero at desktop width](./docs/screenshots/landing-hero.png)
-
 ![PriceTracker landing page hero at mobile width](./docs/screenshots/landing-hero-mobile.png)
 
 Dashboard, trending, savings, notification settings, and shared-deal screenshots are not included yet; they require a running backend and suitable authenticated/demo data.
